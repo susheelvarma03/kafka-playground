@@ -1,6 +1,7 @@
 package com.kafka.paymentservice.consumer;
 
 import com.kafka.paymentservice.model.OrderEvent;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
@@ -15,9 +16,15 @@ public class PaymentConsumer {
     }
 
     @KafkaListener(topics = "order-events")
-    public void consumeOrder(String message){
+    public void consumeOrder(ConsumerRecord<String, String> record) {
 
-        OrderEvent orderEvent = objectMapper.readValue(message, OrderEvent.class);
+        OrderEvent orderEvent =
+                objectMapper.readValue(record.value(), OrderEvent.class);
+
+        System.out.println("Topic: " + record.topic());
+        System.out.println("Partition: " + record.partition());
+        System.out.println("Offset: " + record.offset());
+        System.out.println("Key: " + record.key());
 
         System.out.println("Order ID:" + orderEvent.getOrderId());
         System.out.println("Product:" + orderEvent.getProduct());
