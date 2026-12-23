@@ -21,6 +21,7 @@ public class PaymentConsumer {
         OrderEvent orderEvent =
                 objectMapper.readValue(record.value(), OrderEvent.class);
 
+        System.out.println("Consumer Thread: " + Thread.currentThread().getName());
         System.out.println("Topic: " + record.topic());
         System.out.println("Partition: " + record.partition());
         System.out.println("Offset: " + record.offset());
